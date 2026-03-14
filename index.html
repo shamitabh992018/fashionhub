@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Your Style Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="logo"> <img src="images/logo.png" alt="Ajitabh Fashion Hub Logo" class="brand-logo"> <span>FashionHub</span></div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav id="navMenu">
+            <a href="#home" class="active">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            
+            <div class="nav-icons">
+                <a href="#" onclick="openCart(event)">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount" class="cart-count">0</span>
+                </a>
+                
+                <a href="#" onclick="openOrders(event)">
+                    <i class="fas fa-box"></i>
+                </a>
+                
+                <a href="#" onclick="openProfile(event)" id="profileLink">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <a href="#" onclick="logout()" id="logoutBtn" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Image Slider -->
+    <section class="hero" id="home">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('./images/frontimg1.jpg')">
+                <div class="slide-content">
+                    <h1>Summer Collection 2024</h1>
+                    <p>Up to 50% off on latest trends</p>
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('./images/frontimg2.jpg')">
+                <div class="slide-content">
+                    <h1>Street Style Essentials</h1>
+                    <p>Express yourself with fashion</p>
+                    <a href="#products" class="btn btn-primary">Explore</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('./images/frontimg3.jpg')">
+                <div class="slide-content">
+                    <h1>Premium Collection</h1>
+                    <p>Luxury meets comfort</p>
+                    <a href="#products" class="btn btn-primary">Discover</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slider-controls">
+            <button class="prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <div class="slider-dots"></div>
+    </section>
+
+    <!-- Announcement Bar with Marquee -->
+    <div class="announcement-bar">
+        <div class="marquee">
+            <span>🔥 FREE SHIPPING ON ORDERS ABOVE ₹999 • 30 DAYS RETURN POLICY • 100% AUTHENTIC PRODUCTS • SALE LIVE NOW • UP TO 60% OFF 🔥</span>
+            <span>🔥 FREE SHIPPING ON ORDERS ABOVE ₹999 • 30 DAYS RETURN POLICY • 100% AUTHENTIC PRODUCTS • SALE LIVE NOW • UP TO 60% OFF 🔥</span>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">Our <span>Products</span></h2>
+        
+        <div class="filter-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            
+            <div class="category-filter">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="tshirt">T-Shirts</option>
+                    <option value="hoodie">Hoodies</option>
+                    <option value="jeans">Jeans</option>
+                    <option value="shirt">Shirts</option>
+                    <option value="jacket">Jackets</option>
+                    <option value="kurta">Kurtas</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <div class="product" data-category="tshirt">
+                <div class="product-image">
+                    <img src="./images/tshirt1.jpg" alt="Men T Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Men T Shirt', 499, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Men Classic T-Shirt</h3>
+                    <p class="product-price">₹499</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="tshirt">
+
+                <div class="product-image">
+                    <img src="./images/tshirt2.jpg" alt="Green T Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Green T Shirt', 499, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Green T-Shirt</h3>
+                    <p class="product-price">₹499</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="tshirt">
+                <div class="product-image">
+                    <img src="./images/tshirt3.jpg" alt="White T Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('White T Shirt', 399, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>White Cotton T-Shirt</h3>
+                    <p class="product-price">₹399</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="tshirt">
+                <div class="product-image">
+                    <img src="./images/tshirt4.jpg" alt="Printed T Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Printed T Shirt', 599, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Printed Round Neck</h3>
+                    <p class="product-price">₹599</p>
+                </div>
+            </div>
+
+            <!-- Hoodies -->
+            <div class="product" data-category="hoodie">
+                <div class="product-image">
+                    <img src="./images/hoodie1.jpg" alt="Men Hoodie">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Men Hoodie', 999, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Classic Hoodie</h3>
+                    <p class="product-price">₹999</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="jacket">
+                <div class="product-image">
+                    <img src="./images/jacket1.jpg" alt="Blue jacket">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Blue jacket', 899, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Blue Jacket</h3>
+                    <p class="product-price">₹899</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="jacket">
+                <div class="product-image">
+                    <img src="./images/jacket2.jpg" alt="Black Jacket">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Black Jacket', 999, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Black Jacket</h3>
+                    <p class="product-price">₹999</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="jeans">
+                <div class="product-image">
+                    <img src="./images/jeans1.jpg" alt="Women Jeans">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Women Jeans', 1299, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Women Skinny Jeans</h3>
+                    <p class="product-price">₹1299</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="jeans">
+                <div class="product-image">
+                    <img src="./images/jeans2.jpg" alt="Blue Jeans">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Blue Jeans', 1199, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Men Blue Jeans</h3>
+                    <p class="product-price">₹1199</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="shirt">
+                <div class="product-image">
+                    <img src="./images/shirt1.jpg" alt="Checks Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Checks Shirt', 599, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Checks Shirt</h3>
+                    <p class="product-price">₹1299</p>
+                </div>
+            </div>
+
+          
+            <div class="product" data-category="shirt">
+                <div class="product-image">
+                    <img src="./images/shirt2.jpg" alt="Blue Shirt">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Blue Shirt', 799, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Blue Casual Shirt</h3>
+                    <p class="product-price">₹799</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="kurta">
+                <div class="product-image">
+                    <img src="./images/kurta1.jpg" alt="Grey Kurta">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Grey Kurta', 699, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Grey Kurta</h3>
+                    <p class="product-price">₹699</p>
+                </div>
+            </div>
+
+            <div class="product" data-category="kurta">
+                <div class="product-image">
+                    <img src="./images/kurta2.jpg" alt="Trendy Kurta">
+                    <div class="product-overlay">
+                        <button onclick="addToCart('Trendy Kurta', 799, this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Trendy Kurta</h3>
+                    <p class="product-price">₹799</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more">
+            <button id="showMoreBtn" class="btn btn-outline">Show More</button>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax-section">
+        
+        <div class="parallax-content">
+         <h2>Limited Time Offer</h2>
+            <p>Get 20% off on your first purchase</p>
+            <a href="#products" class="btn btn-light">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="./images/about.jpg" alt="About FashionHub">
+        </div>
+        <div class="about-content">
+            <h2>About <span>FashionHub</span></h2>
+            <p>We believe fashion is more than just clothing - it's a form of self-expression. Since 2020, FashionHub has been bringing the latest trends to fashion enthusiasts across India with quality products and affordable prices.</p>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-truck"></i>
+                    <h4>Free Shipping</h4>
+                    <p>On orders above ₹999</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo-alt"></i>
+                    <h4>Easy Returns</h4>
+                    <p>30 day return policy</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure checkout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Visit Us</h4>
+                        <p>123 Fashion Street, Mumbai - 400001</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>ajitabhfashionhub@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="index.html"><i class="fab fa-instagram"></i></a>
+                    <a href="index.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="index.html"><i class="fab fa-twitter"></i></a>
+                    <a href="index.html"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FashionHub</h3>
+                <p>Your premier destination for trendy and affordable fashion.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+          
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 FashionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Cart</h3>
+            <button onclick="closeCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-content" id="cartItems"></div>
+        <div class="sidebar-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Orders Sidebar -->
+    <div id="ordersSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Orders</h3>
+            <button onclick="closeOrders()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-content" id="orderHistory"></div>
+    </div>
+
+    <!-- Profile Sidebar -->
+    <div id="profileSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>My Profile</h3>
+            <button onclick="closeProfile()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sidebar-content" id="profileContent"></div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to FashionHub</h2>
+                <button onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchAuthTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="loginUser(event)">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="registerUser(event)">
+                    <div class="form-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <form onsubmit="placeOrder(event)" class="checkout-form">
+                <div class="form-group">
+                    <input type="text" id="checkoutName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="checkoutPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="checkoutEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="checkoutAddress" placeholder="Delivery Address" required></textarea>
+                </div>
+                
+                <h3>Payment Method</h3>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <span><i class="fas fa-money-bill"></i> Cash on Delivery</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="gpay">
+                        <span><i class="fab fa-google-pay"></i> Google Pay</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="phonepe">
+                        <span><i class="fas fa-mobile-alt"></i> PhonePe</span>
+                    </label>
+                </div>
+                
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkoutItems"></div>
+                    <div class="checkout-total">
+                        <span>Total:</span>
+                        <span id="checkoutTotal">₹0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with FashionHub</p>
+            <div class="order-details">
+                <p>Order ID: <span id="successOrderId"></span></p>
+                <p>Total: <span id="successOrderTotal"></span></p>
+            </div>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
